@@ -2,7 +2,62 @@
 table KPI_Measures
 	lineageTag: 34975aed-bfc4-4ee2-a127-82992b3094af
 
+	column MeasureID
+		lineageTag: b7e07282-12bf-43be-8f98-9a49a6d60211
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MeasureID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MeasureName
+		lineageTag: 0482815f-0c0c-4076-9192-cc43b9d2fe23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MeasureName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MeasureCategory
+		lineageTag: 4d8b641a-ea1e-4d9a-8403-2dba4a3b7815
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MeasureCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		lineageTag: 936a5000-ffc5-4c4c-97e5-97f92f2ae7b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Description]
+
+		annotation SummarizationSetBy = Automatic
+
 	partition KPI_Measures = calculated
 		mode: import
-		source = DATATABLE("MeasureID", STRING, "MeasureName", STRING, "MeasureCategory", STRING, "Description", STRING, {("1", "Projects_On_Track", "Risk & Performance", "Projects progressing within budget and timeline"), ("2", "Projects_At_Risk", "Risk & Performance", "Projects with budget overruns or delays"), ("3", "Projects_Delayed", "Risk & Performance", "Projects delayed vs planned end date"), ("4", "On_Time_Completion_Rate", "Risk & Performance", "Percentage of projects completed on time"), ("5", "Milestone_Completion_Rate", "Duration & Milestones", "Percentage of milestones completed on time"), ("6", "Task_Efficiency_Rate", "Task & Efficiency", "Percentage of tasks completed within planned hours"), ("7", "Task_Completion_Rate", "Task & Efficiency", "Percentage of completed tasks"), ("8", "Tasks_Requiring_Rework", "Task & Efficiency", "Tasks with rework or over 20 percent hours"), ("9", "High_Risk_Tasks", "Task & Efficiency", "High priority tasks with delays"), ("10", "Total_Planned_Budget", "Cost & Budget", "Total budgeted amount across projects"), ("11", "Total_Actual_Budget", "Cost & Budget", "Total actual spending"), ("12", "Total_Cost_Variance", "Cost & Budget", "Budget overspend/underspend in EUR"), ("13", "Budget_Variance_Ratio", "Cost & Budget", "Actual vs Planned budget ratio"), ("14", "Avg_Hourly_Rate", "Cost & Budget", "Average employee hourly rate")})
+		source =
+				
+				DATATABLE(
+				    "MeasureID", STRING,
+				    "MeasureName", STRING,
+				    "MeasureCategory", STRING,
+				    "Description", STRING,
+				    {
+				        {"1", "Projects_On_Track", "Risk & Performance", "Projects progressing within budget and timeline"},
+				        {"2", "Projects_At_Risk", "Risk & Performance", "Projects with budget overruns or delays"},
+				        {"3", "Projects_Delayed", "Risk & Performance", "Projects delayed vs planned end date"},
+				        {"4", "On_Time_Completion_Rate", "Risk & Performance", "Percentage of projects completed on time"},
+				        {"5", "Milestone_Completion_Rate", "Duration & Milestones", "Percentage of milestones completed on time"},
+				        {"6", "Task_Efficiency_Rate", "Task & Efficiency", "Percentage of tasks completed within planned hours"},
+				        {"7", "Task_Completion_Rate", "Task & Efficiency", "Percentage of completed tasks"},
+				        {"8", "Tasks_Requiring_Rework", "Task & Efficiency", "Tasks with rework or over 20 percent hours"},
+				        {"9", "High_Risk_Tasks", "Task & Efficiency", "High priority tasks with delays"},
+				        {"10", "Total_Planned_Budget", "Cost & Budget", "Total budgeted amount across projects"},
+				        {"11", "Total_Actual_Budget", "Cost & Budget", "Total actual spending"},
+				        {"12", "Total_Cost_Variance", "Cost & Budget", "Budget overspend/underspend in EUR"},
+				        {"13", "Budget_Variance_Ratio", "Cost & Budget", "Actual vs Planned budget ratio"},
+				        {"14", "Avg_Hourly_Rate", "Cost & Budget", "Average employee hourly rate"}
+				    }
+				)
 

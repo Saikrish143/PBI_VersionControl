@@ -20,10 +20,21 @@ table Projects
 		changedProperty = IsHidden
 
 	/// Average budget variance percentage across projects
-	measure Avg_Budget_Variance_Percent = CALCULATE(AVERAGE((Projects[ActualBudget (EUR)]-Projects[PlannedBudget (EUR)])/Projects[PlannedBudget (EUR)]*100))
+	measure Avg_Budget_Variance_Percent =
+			
+			AVERAGEX(
+			    Projects,
+			    DIVIDE(
+			        Projects[ActualBudget (EUR)] - Projects[PlannedBudget (EUR)],
+			        Projects[PlannedBudget (EUR)],
+			        0
+			    ) * 100
+			)
 		lineageTag: fad13a6c-7429-47d6-a427-903079899b38
 
 		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	/// Number of projects delayed compared to planned end date
 	measure Projects_Delayed = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[ActualEndDate]>Projects[PlannedEndDate]))
@@ -68,7 +79,8 @@ table Projects
 		changedProperty = IsHidden
 
 	/// Number of active projects in progress
-	measure Active_Projects_Count = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[Status]="In Progress"|Projects[Status]="Active"|Projects[Status]="Not Started"))
+	measure Active_Projects_Count = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[Status]="In Progress"||Projects[Status]="Active" || Projects[Status]="Not Started"))
+		formatString: 0
 		lineageTag: 216215aa-0f5a-4c7e-90ea-763d2d24c5be
 
 		changedProperty = IsHidden

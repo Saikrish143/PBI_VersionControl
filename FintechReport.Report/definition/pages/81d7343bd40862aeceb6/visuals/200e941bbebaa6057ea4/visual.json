@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "200e941bbebaa6057ea4",
   "position": {
-    "x": 299.63636363636363,
-    "y": 16,
+    "x": 18.753293315991233,
+    "y": 136.0496636115648,
     "z": 2,
-    "height": 149.81818181818181,
-    "width": 245.81818181818181,
+    "height": 87.272727272727266,
+    "width": 161.45454545454547,
     "tabOrder": 2
   },
   "visual": {
@@ -33,8 +33,8 @@
                 }
               },
               "queryRef": "Count(Employees.EmployeeID)",
-              "nativeQueryRef": "Total Employee",
-              "displayName": "Total Employee"
+              "nativeQueryRef": "Total Employee 🧔",
+              "displayName": "Total Employee 🧔"
             }
           ]
         }

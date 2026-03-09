@@ -82,24 +82,26 @@ table Employees
 	column Employee_Country_Latitude
 		dataType: double
 		lineageTag: d0c79941-7d5a-4325-a5b6-309a59bde70b
-		summarizeBy: sum
+		dataCategory: Latitude
+		summarizeBy: none
 		sourceColumn: Employee_Country_Latitude
 
 		changedProperty = IsHidden
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Employee_Country_Longitude
 		dataType: double
 		lineageTag: dd459907-0e24-4a20-9b6c-b6ab90bf5a8d
-		summarizeBy: sum
+		dataCategory: Longitude
+		summarizeBy: none
 		sourceColumn: Employee_Country_Longitude
 
 		changedProperty = IsHidden
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
