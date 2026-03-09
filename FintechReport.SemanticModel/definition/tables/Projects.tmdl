@@ -1,0 +1,328 @@
+table Projects
+	lineageTag: 33625865-7cad-48fb-8586-26ba6e373d59
+
+	/// Counts projects where Project_Country matches a Country in Banderas
+	measure Matching_Countries = SUMPRODUCT((Projects[Project_Country]<>"")*(COUNTIFS(Banderas[Country], Projects[Project_Country])>0))
+		lineageTag: 59ef8c4b-8af4-4335-9ffe-f8df7e366980
+
+		changedProperty = IsHidden
+
+	/// Number of projects progressing as planned (within budget and timeline)
+	measure Projects_On_Track = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, (Projects[ActualBudget (EUR)]<=Projects[PlannedBudget (EUR)])&&(Projects[Status]="In Progress"|Projects[Status]="Completed")))
+		lineageTag: f2e5c027-b149-45b5-bb47-d1a59937ae72
+
+		changedProperty = IsHidden
+
+	/// Number of projects at risk of delay or overspending
+	measure Projects_At_Risk = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, (Projects[ActualBudget (EUR)]>Projects[PlannedBudget (EUR)])||(Projects[Status]="At Risk")))
+		lineageTag: 4391c4bc-732b-4b7f-9f71-5689b1254611
+
+		changedProperty = IsHidden
+
+	/// Average budget variance percentage across projects
+	measure Avg_Budget_Variance_Percent = CALCULATE(AVERAGE((Projects[ActualBudget (EUR)]-Projects[PlannedBudget (EUR)])/Projects[PlannedBudget (EUR)]*100))
+		lineageTag: fad13a6c-7429-47d6-a427-903079899b38
+
+		changedProperty = IsHidden
+
+	/// Number of projects delayed compared to planned end date
+	measure Projects_Delayed = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[ActualEndDate]>Projects[PlannedEndDate]))
+		lineageTag: 2a1ee00f-a23a-40a1-a510-4db9da8419dc
+
+		changedProperty = IsHidden
+
+	/// Total cost variance across all projects (EUR)
+	measure Total_Cost_Variance = CALCULATE(SUM(Projects[ActualBudget (EUR)])-SUM(Projects[PlannedBudget (EUR)]))
+		lineageTag: 1b5f526e-7559-4c25-babf-6f8a81255828
+
+		changedProperty = IsHidden
+
+	/// Percentage of projects completed on or before planned end date
+	measure On_Time_Completion_Rate = DIVIDE(CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[ActualEndDate]<=Projects[PlannedEndDate]||ISBLANK(Projects[ActualEndDate]))), CALCULATE(COUNTA(Projects[ProjectID])), 0)
+		lineageTag: efbbf494-bf9f-4a4f-9443-adf3e746a36b
+
+		changedProperty = IsHidden
+
+	/// Average budget per project
+	measure Avg_Project_Budget = CALCULATE(AVERAGE(Projects[PlannedBudget (EUR)]))
+		lineageTag: 8d865fe0-ac6a-4546-96ea-5c151fb190bf
+
+		changedProperty = IsHidden
+
+	/// Total actual spending against planned budget
+	measure Total_Actual_Budget = CALCULATE(SUM(Projects[ActualBudget (EUR)]))
+		lineageTag: 47776fa3-b166-4927-9eba-5c052de7fd25
+
+		changedProperty = IsHidden
+
+	/// Total planned budget across all projects
+	measure Total_Planned_Budget = CALCULATE(SUM(Projects[PlannedBudget (EUR)]))
+		lineageTag: b1b27a9a-5acc-4c7e-ac32-ca63de87ed1d
+
+		changedProperty = IsHidden
+
+	/// Budget variance ratio (Actual/Planned)
+	measure Budget_Variance_Ratio = DIVIDE(CALCULATE(SUM(Projects[ActualBudget (EUR)])), CALCULATE(SUM(Projects[PlannedBudget (EUR)])), 1)
+		lineageTag: b751dc68-1b6d-4f53-a942-cf23b7153e52
+
+		changedProperty = IsHidden
+
+	/// Number of active projects in progress
+	measure Active_Projects_Count = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[Status]="In Progress"|Projects[Status]="Active"|Projects[Status]="Not Started"))
+		lineageTag: 216215aa-0f5a-4c7e-90ea-763d2d24c5be
+
+		changedProperty = IsHidden
+
+	/// Number of completed projects
+	measure Completed_Projects_Count = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, Projects[Status]="Completed"))
+		lineageTag: 43a2e4e9-e664-4159-bff7-b893ab938146
+
+		changedProperty = IsHidden
+
+	/// Projects exceeding budget by percentage
+	measure Projects_Over_Budget_10Percent = CALCULATE(COUNTA(Projects[ProjectID]), FILTER(Projects, (Projects[ActualBudget (EUR)]-Projects[PlannedBudget (EUR)])/Projects[PlannedBudget (EUR)]>0.1))
+		lineageTag: d964ea65-a012-45f2-856d-6e3ea58da546
+
+		changedProperty = IsHidden
+
+	/// Cost efficiency score (0-100) based on budget performance
+	measure Cost_Efficiency_Score = VAR BudgetVar = CALCULATE(ABS(SUM(Projects[ActualBudget (EUR)])-SUM(Projects[PlannedBudget (EUR)]))/SUM(Projects[PlannedBudget (EUR)])*100) RETURN MAX(0, 100-BudgetVar)
+		lineageTag: fecc9276-1d88-4c84-a1ea-50602dc8fba5
+
+		changedProperty = IsHidden
+
+	/// Average days from planned to actual end date
+	measure Avg_Days_Delay = CALCULATE(AVERAGE(INT(Projects[ActualEndDate]-Projects[PlannedEndDate])), FILTER(Projects, NOT(ISBLANK(Projects[ActualEndDate]))))
+		lineageTag: 3b56b0a8-7d6a-451e-8aca-32a8a7b0739b
+
+		changedProperty = IsHidden
+
+	/// Average project duration in days
+	measure Avg_Project_Duration_Days = CALCULATE(AVERAGE(INT(Projects[PlannedEndDate]-Projects[PlannedStartDate])))
+		lineageTag: e6355ef2-4de7-43cf-93c5-47efbfc5e0c2
+
+	column ProjectID
+		dataType: string
+		lineageTag: a6479787-0906-4ede-87d2-71cbacb37e67
+		summarizeBy: none
+		sourceColumn: ProjectID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: a637bcc5-f351-4092-95a4-c0069668040d
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: ee40e229-7c2e-47dd-8d25-81b2ba19f14f
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectManagerID
+		dataType: string
+		lineageTag: a6feb3bc-f932-4f4b-9591-c9419c8c1fa7
+		summarizeBy: none
+		sourceColumn: ProjectManagerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Country
+		dataType: string
+		lineageTag: 3bbf97b1-7873-406d-b1d5-a7cb1133473d
+		summarizeBy: none
+		sourceColumn: Project_Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e2ce3001-7bcf-4801-a410-ef34a3ed2302
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Country_Latitude
+		dataType: double
+		lineageTag: c4bf8d70-e6d6-4cdc-ba06-aa0adac7bed8
+		summarizeBy: sum
+		sourceColumn: Project_Country_Latitude
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Project_Country_Longitude
+		dataType: double
+		lineageTag: 458afb3f-27a4-4953-91f7-b4eecc53f47b
+		summarizeBy: sum
+		sourceColumn: Project_Country_Longitude
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e037b61b-2e03-4c85-a581-4467adad93d0
+		summarizeBy: none
+		sourceColumn: PlannedStartDate
+
+		variation Variation
+			isDefault
+			relationship: fc387eed-31b1-4b2f-9891-2a1635aa92b4
+			defaultHierarchy: LocalDateTable_e6873099-3fee-410e-834f-3b23c44a077b.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PlannedEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 94561fe9-6f3e-42f2-a719-5a929ce758b5
+		summarizeBy: none
+		sourceColumn: PlannedEndDate
+
+		variation Variation
+			isDefault
+			relationship: 7b1be78a-0f6b-4bc0-b78a-b0b612e23221
+			defaultHierarchy: LocalDateTable_91f210bc-92af-46e3-8c99-7ce351a10807.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64241def-6ebf-41b8-be83-7cd71cad585c
+		summarizeBy: none
+		sourceColumn: ActualStartDate
+
+		variation Variation
+			isDefault
+			relationship: 46354e1f-918a-460e-ab73-d7b377741b04
+			defaultHierarchy: LocalDateTable_4ee8b374-87ef-4146-bce5-ffdb503e1b0f.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d58f9b1-171b-4b2f-91dd-ffc009f0e906
+		summarizeBy: none
+		sourceColumn: ActualEndDate
+
+		variation Variation
+			isDefault
+			relationship: e850508b-493c-4fcd-9d0b-e5fb222bfc41
+			defaultHierarchy: LocalDateTable_a53dedd4-d14f-4079-a114-c331aa867d31.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 1e3bb06a-5476-4c47-96fd-d61ac749a83f
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PlannedBudget (EUR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: c3a254c7-edc3-46c9-9263-8dbc74720238
+		summarizeBy: sum
+		sourceColumn: PlannedBudget (EUR)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ActualBudget (EUR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 58a4980c-0ed7-4204-a354-a437fe91513b
+		summarizeBy: sum
+		sourceColumn: ActualBudget (EUR)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskLevel
+		dataType: string
+		lineageTag: b90500ff-3d48-4f73-bb9c-7bbf3c4cf1ad
+		summarizeBy: none
+		sourceColumn: RiskLevel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletionPercentage
+		dataType: int64
+		formatString: 0
+		lineageTag: 34b2d374-09d6-49a8-a1b3-a576b3fe3105
+		summarizeBy: sum
+		sourceColumn: CompletionPercentage
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Projects = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\Fintech_Projects_Challenge32_Dataset.xlsx"), null, true),
+				    Projects_Sheet = Source{[Item="Projects",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Projects_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProjectID", type text}, {"ProductName", type text}, {"DepartmentID", type text}, {"ProjectManagerID", type text}, {"Project_Country", type any}, {"City", type text}, {"Project_Country_Latitude", type number}, {"Project_Country_Longitude", type number}, {"PlannedStartDate", type date}, {"PlannedEndDate", type date}, {"ActualStartDate", type date}, {"ActualEndDate", type date}, {"Status", type text}, {"PlannedBudget (EUR)", Int64.Type}, {"ActualBudget (EUR)", Int64.Type}, {"RiskLevel", type text}, {"CompletionPercentage", Int64.Type}, {"Country_Flag", type any}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"ProjectID", "ProductName", "DepartmentID", "ProjectManagerID", "Project_Country", "City", "Project_Country_Latitude", "Project_Country_Longitude", "PlannedStartDate", "PlannedEndDate", "ActualStartDate", "ActualEndDate", "Status", "PlannedBudget (EUR)", "ActualBudget (EUR)", "RiskLevel", "CompletionPercentage"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

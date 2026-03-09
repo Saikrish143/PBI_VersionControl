@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Banderas","Employees_with_Normalized_Hourly_Rates","Expanded_Tasks_with_Natural_Task_Names","Departments","Employees","Projects","Milestones"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Banderas
+ref table Employees_with_Normalized_Hourly_Rates
+ref table Expanded_Tasks_with_Natural_Task_Names
+ref table Departments
+ref table Employees
+ref table Projects
+ref table DateTableTemplate_8ae68070-3d09-4f29-94f4-28436aaca90e
+ref table LocalDateTable_e6873099-3fee-410e-834f-3b23c44a077b
+ref table LocalDateTable_91f210bc-92af-46e3-8c99-7ce351a10807
+ref table LocalDateTable_4ee8b374-87ef-4146-bce5-ffdb503e1b0f
+ref table LocalDateTable_a53dedd4-d14f-4079-a114-c331aa867d31
+ref table Milestones
+ref table LocalDateTable_8abed8d1-cb73-43f9-8740-2329e8d353fd
+ref table LocalDateTable_35791ddc-9ad9-4c72-a725-0f71a03e4ae5
+ref table KPI_Measures
+
+ref cultureInfo en-US
+

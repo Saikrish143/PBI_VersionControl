@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FintechReport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "72552a64-68fd-4735-9f29-8e4e9e3ad82c"
+  }
+}

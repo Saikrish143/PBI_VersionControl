@@ -1,0 +1,110 @@
+table Milestones
+	lineageTag: 9d9ada9a-8a83-4a30-813c-df507451a2ed
+
+	/// Percentage of milestones completed on time
+	measure Milestone_Completion_Rate = DIVIDE(CALCULATE(COUNTA(Milestones[MilestoneID]), FILTER(Milestones, Milestones[Status]="Completed")), CALCULATE(COUNTA(Milestones[MilestoneID])), 0)
+		lineageTag: 6971ae76-e255-42f5-9ace-d054d522e7a2
+
+		changedProperty = IsHidden
+
+	/// Count of completed milestones
+	measure Milestones_Completed = CALCULATE(COUNTA(Milestones[MilestoneID]), FILTER(Milestones, Milestones[Status]="Completed"))
+		lineageTag: fa9d423f-f972-44c3-95c0-439e5d278d53
+
+		changedProperty = IsHidden
+
+	/// Count of overdue milestones
+	measure Milestones_Overdue = CALCULATE(COUNTA(Milestones[MilestoneID]), FILTER(Milestones, Milestones[ActualCompletionDate]>Milestones[PlannedCompletionDate]))
+		lineageTag: d7be0778-4fc0-4f7d-a723-191bef1fd4ed
+
+		changedProperty = IsHidden
+
+	column MilestoneID
+		dataType: string
+		lineageTag: 8af0d11b-789c-4ffa-8e40-51447c884f47
+		summarizeBy: none
+		sourceColumn: MilestoneID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectID
+		dataType: string
+		lineageTag: a2909ed2-34bf-41e2-ad1d-ca9e8b14920c
+		summarizeBy: none
+		sourceColumn: ProjectID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MilestoneName
+		dataType: string
+		lineageTag: 55b7e1c4-1bef-43ca-9688-15b8688739d6
+		summarizeBy: none
+		sourceColumn: MilestoneName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedCompletionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ddf84a9d-37be-44f1-8164-bbe2f33187df
+		summarizeBy: none
+		sourceColumn: PlannedCompletionDate
+
+		variation Variation
+			isDefault
+			relationship: 0cd07e7c-3f31-4119-bd61-5da580128012
+			defaultHierarchy: LocalDateTable_8abed8d1-cb73-43f9-8740-2329e8d353fd.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualCompletionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75fcad57-7e19-4145-9f09-16ce91cdc347
+		summarizeBy: none
+		sourceColumn: ActualCompletionDate
+
+		variation Variation
+			isDefault
+			relationship: af0f940d-7045-4b71-ba71-3754d8954c62
+			defaultHierarchy: LocalDateTable_35791ddc-9ad9-4c72-a725-0f71a03e4ae5.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 2619c638-f396-4fca-9ab8-58bfe7ba3e42
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Milestones = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\Fintech_Projects_Challenge32_Dataset.xlsx"), null, true),
+				    Milestones_Sheet = Source{[Item="Milestones",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Milestones_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MilestoneID", type text}, {"ProjectID", type text}, {"MilestoneName", type text}, {"PlannedCompletionDate", type date}, {"ActualCompletionDate", type date}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

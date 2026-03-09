@@ -1,0 +1,161 @@
+table Expanded_Tasks_with_Natural_Task_Names
+	lineageTag: ff79d477-bc8f-45be-b18b-b0db56efe0e1
+
+	/// Percentage of tasks completed within planned hours
+	measure Task_Efficiency_Rate = DIVIDE(CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, Expanded_Tasks_with_Natural_Task_Names[ActualHours]<=Expanded_Tasks_with_Natural_Task_Names[PlannedHours])), CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID])), 0)
+		lineageTag: 42154f16-3d98-49d7-90d8-4605941fa5e7
+
+		changedProperty = IsHidden
+
+	/// Count of high priority tasks with delays
+	measure High_Risk_Tasks = CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, (Expanded_Tasks_with_Natural_Task_Names[Priority]="High")&&(Expanded_Tasks_with_Natural_Task_Names[ActualHours]>Expanded_Tasks_with_Natural_Task_Names[PlannedHours])))
+		lineageTag: 67dc5b47-49d8-4e57-8376-c750450d9be8
+
+		changedProperty = IsHidden
+
+	/// Count of tasks with status causing rework or delays
+	measure Tasks_Requiring_Rework = CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, (Expanded_Tasks_with_Natural_Task_Names[TaskStatus]="Rework"||(Expanded_Tasks_with_Natural_Task_Names[ActualHours]>Expanded_Tasks_with_Natural_Task_Names[PlannedHours]*1.2))))
+		lineageTag: d023a396-7ad4-401c-9f2e-97744f20970e
+
+		changedProperty = IsHidden
+
+	/// Percentage of completed tasks by status type
+	measure Task_Completion_Rate = DIVIDE(CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, Expanded_Tasks_with_Natural_Task_Names[TaskStatus]="Completed")), CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID])), 0)
+		lineageTag: 73101389-1daf-4151-920e-cc14c9aca285
+
+		changedProperty = IsHidden
+
+	/// Average time to complete a task in hours
+	measure Avg_Task_Duration = CALCULATE(AVERAGE(Expanded_Tasks_with_Natural_Task_Names[ActualHours]))
+		lineageTag: 6714ea39-4a7d-4ab5-bb55-604a7e989b44
+
+		changedProperty = IsHidden
+
+	/// Percentage of high priority tasks completed on time
+	measure High_Priority_OnTime_Rate = DIVIDE(CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, (Expanded_Tasks_with_Natural_Task_Names[Priority]="High")&&(Expanded_Tasks_with_Natural_Task_Names[ActualHours]<=Expanded_Tasks_with_Natural_Task_Names[PlannedHours]))), CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, Expanded_Tasks_with_Natural_Task_Names[Priority]="High")), 0)
+		lineageTag: 45e69042-3fcd-4a85-a4b7-809632438459
+
+		changedProperty = IsHidden
+
+	/// Total hours planned across all tasks
+	measure Total_Planned_Hours = CALCULATE(SUM(Expanded_Tasks_with_Natural_Task_Names[PlannedHours]))
+		lineageTag: a651ad24-fc2f-45fb-b0a2-e12680eefdf7
+
+		changedProperty = IsHidden
+
+	/// Total actual hours worked on all tasks
+	measure Total_Actual_Hours = CALCULATE(SUM(Expanded_Tasks_with_Natural_Task_Names[ActualHours]))
+		lineageTag: 8c3a65d6-6de8-486e-9e9a-b76524751852
+
+		changedProperty = IsHidden
+
+	/// Hours variance (Actual - Planned)
+	measure Total_Hours_Variance = CALCULATE(SUM(Expanded_Tasks_with_Natural_Task_Names[ActualHours])-SUM(Expanded_Tasks_with_Natural_Task_Names[PlannedHours]))
+		lineageTag: 1863ab42-327d-4e21-8ae8-2a005cd32474
+
+		changedProperty = IsHidden
+
+	/// Percentage of tasks at risk
+	measure Tasks_At_Risk_Percent = DIVIDE(CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID]), FILTER(Expanded_Tasks_with_Natural_Task_Names, Expanded_Tasks_with_Natural_Task_Names[ActualHours]>Expanded_Tasks_with_Natural_Task_Names[PlannedHours]*1.25)), CALCULATE(COUNTA(Expanded_Tasks_with_Natural_Task_Names[TaskID])), 0)
+		lineageTag: 780429b5-9767-4963-9fcc-aa06e9158289
+
+		changedProperty = IsHidden
+
+	/// Average task completion efficiency (Planned vs Actual hours)
+	measure Avg_Task_Efficiency = DIVIDE(CALCULATE(SUM(Expanded_Tasks_with_Natural_Task_Names[PlannedHours])), CALCULATE(SUM(Expanded_Tasks_with_Natural_Task_Names[ActualHours])), 0)
+		lineageTag: 73e33734-e3d6-4270-ac8d-0ccc31086005
+
+	column TaskID
+		dataType: string
+		lineageTag: 7bcb708a-6f43-4115-85d4-92000f6b2aaa
+		summarizeBy: none
+		sourceColumn: TaskID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectID
+		dataType: string
+		lineageTag: 3555d066-581f-4c0a-bcc4-d3c1012b69d2
+		summarizeBy: none
+		sourceColumn: ProjectID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AssignedTo (EmployeeID)'
+		dataType: string
+		lineageTag: 4dd48ea0-b10f-4e26-b501-0507081f581c
+		summarizeBy: none
+		sourceColumn: AssignedTo (EmployeeID)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaskName
+		dataType: string
+		lineageTag: 1d83006e-258c-4e7e-99b6-b098403ceaea
+		summarizeBy: none
+		sourceColumn: TaskName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedHours
+		dataType: int64
+		formatString: 0
+		lineageTag: ea071465-318b-48d5-9252-050629b523c4
+		summarizeBy: sum
+		sourceColumn: PlannedHours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 19ef525e-a127-4490-896d-aa807baea8b0
+		summarizeBy: sum
+		sourceColumn: ActualHours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaskStatus
+		dataType: string
+		lineageTag: 5446432e-20fd-4624-b06c-6486a4825139
+		summarizeBy: none
+		sourceColumn: TaskStatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: a4f450c8-41a1-4a1f-ad90-cb75b2d022f6
+		summarizeBy: none
+		sourceColumn: Priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Expanded_Tasks_with_Natural_Task_Names = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\Fintech_Projects_Challenge32_Dataset.xlsx"), null, true),
+				    Expanded_Tasks_with_Natural_Task_Names_Table = Source{[Item="Expanded_Tasks_with_Natural_Task_Names",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Expanded_Tasks_with_Natural_Task_Names_Table,{{"TaskID", type text}, {"ProjectID", type text}, {"AssignedTo (EmployeeID)", type text}, {"TaskName", type text}, {"PlannedHours", Int64.Type}, {"ActualHours", Int64.Type}, {"TaskStatus", type text}, {"Priority", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

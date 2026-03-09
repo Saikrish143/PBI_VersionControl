@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 991.61751650939868,
+            "y": 637.538102706762
+          },
+          "nodeIndex": "Banderas",
+          "nodeLineageTag": "46757550-5d6b-48cc-82df-534b961f3497",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 801.19786482950826,
+            "y": 0
+          },
+          "nodeIndex": "Departments",
+          "nodeLineageTag": "b5d7afb1-182c-442a-82c4-2a9f03e1120b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 802.02755530305558,
+            "y": 258.04581241823666
+          },
+          "nodeIndex": "Employees",
+          "nodeLineageTag": "6484bdaa-a21a-438f-a6ba-d3a5aa2f6416",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1214.7086517778434,
+            "y": 0
+          },
+          "nodeIndex": "Employees_with_Normalized_Hourly_Rates",
+          "nodeLineageTag": "8c5ebc3e-135e-4fad-b235-79e2746ba295",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 242.45712408876756,
+            "y": 488.88888888888891
+          },
+          "nodeIndex": "Expanded_Tasks_with_Natural_Task_Names",
+          "nodeLineageTag": "ff79d477-bc8f-45be-b18b-b0db56efe0e1",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 19.562761799676878
+          },
+          "nodeIndex": "Milestones",
+          "nodeLineageTag": "9d9ada9a-8a83-4a30-813c-df507451a2ed",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 436.0534130450369,
+            "y": 0
+          },
+          "nodeIndex": "Projects",
+          "nodeLineageTag": "33625865-7cad-48fb-8586-26ba6e373d59",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1448.7086517778434,
+            "y": 318.769051353381
+          },
+          "nodeIndex": "KPI_Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

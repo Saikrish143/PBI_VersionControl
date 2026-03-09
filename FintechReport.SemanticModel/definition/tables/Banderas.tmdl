@@ -1,0 +1,72 @@
+table Banderas
+	lineageTag: 46757550-5d6b-48cc-82df-534b961f3497
+
+	column Country
+		dataType: string
+		lineageTag: 24c9afed-19b6-4bc4-9b69-983c5236980f
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alpha Code'
+		dataType: string
+		lineageTag: 11c1f328-7f49-4fb4-9330-cb3237103a7b
+		summarizeBy: none
+		sourceColumn: Alpha Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flat Flag'
+		dataType: string
+		lineageTag: 58da14cd-ddbc-4fd1-be10-6be4ff973153
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Flat Flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shiny Flag'
+		dataType: string
+		lineageTag: 749dedd5-bbe9-4d56-8e2c-784c70ebb983
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Shiny Flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Circle Flag'
+		dataType: string
+		lineageTag: 82745a81-742a-40f3-b9ba-9284d29646f1
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Circle Flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Banderas = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\World Flags_Dataset_Addition.xlsx"), null, true),
+				    Banderas_Sheet = Source{[Item="Banderas",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Banderas_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country", type text}, {"Alpha Code", type text}, {"Flat Flag", type text}, {"Shiny Flag", type text}, {"Circle Flag", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

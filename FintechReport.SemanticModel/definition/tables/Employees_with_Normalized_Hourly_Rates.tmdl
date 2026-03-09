@@ -1,0 +1,120 @@
+table Employees_with_Normalized_Hourly_Rates
+	lineageTag: 8c5ebc3e-135e-4fad-b235-79e2746ba295
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 37f952d7-3835-4d38-ba80-532add68feb0
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: e4c111d3-0907-4814-a6e3-45355ad5b50e
+		summarizeBy: none
+		sourceColumn: FullName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: a3afc3e3-a1b0-490d-aa45-831e5044a06d
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 79241802-ce20-4718-86bc-f608cd27deac
+		summarizeBy: none
+		sourceColumn: Role
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceLevel
+		dataType: string
+		lineageTag: a47751c0-f4c6-4074-9239-560018b4451f
+		summarizeBy: none
+		sourceColumn: ExperienceLevel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 741d67cd-e929-4071-ae3b-1f9f23c48e82
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5de2f6d0-6be6-4c80-b655-b4af3fc5447f
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employee_Country_Latitude
+		dataType: double
+		lineageTag: af0cb35d-28a5-43dc-8ce5-dd984dc30fd7
+		summarizeBy: sum
+		sourceColumn: Employee_Country_Latitude
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Employee_Country_Longitude
+		dataType: double
+		lineageTag: c53f13e6-db0f-451a-88fa-f29bffdd8c2e
+		summarizeBy: sum
+		sourceColumn: Employee_Country_Longitude
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'HourlyRate (EUR/hour)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6db69dab-377b-434e-986b-b3b493d1e9f2
+		summarizeBy: sum
+		sourceColumn: HourlyRate (EUR/hour)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Employees_with_Normalized_Hourly_Rates = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\Fintech_Projects_Challenge32_Dataset.xlsx"), null, true),
+				    Employees_with_Normalized_Hourly_Rates_Table = Source{[Item="Employees_with_Normalized_Hourly_Rates",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Employees_with_Normalized_Hourly_Rates_Table,{{"EmployeeID", type text}, {"FullName", type text}, {"DepartmentID", type text}, {"Role", type text}, {"ExperienceLevel", type text}, {"Country", type text}, {"City", type text}, {"Employee_Country_Latitude", type number}, {"Employee_Country_Longitude", type number}, {"HourlyRate (EUR/hour)", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

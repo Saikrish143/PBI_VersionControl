@@ -1,0 +1,63 @@
+relationship fc387eed-31b1-4b2f-9891-2a1635aa92b4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.PlannedStartDate
+	toColumn: LocalDateTable_e6873099-3fee-410e-834f-3b23c44a077b.Date
+
+relationship 7b1be78a-0f6b-4bc0-b78a-b0b612e23221
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.PlannedEndDate
+	toColumn: LocalDateTable_91f210bc-92af-46e3-8c99-7ce351a10807.Date
+
+relationship 46354e1f-918a-460e-ab73-d7b377741b04
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.ActualStartDate
+	toColumn: LocalDateTable_4ee8b374-87ef-4146-bce5-ffdb503e1b0f.Date
+
+relationship e850508b-493c-4fcd-9d0b-e5fb222bfc41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Projects.ActualEndDate
+	toColumn: LocalDateTable_a53dedd4-d14f-4079-a114-c331aa867d31.Date
+
+relationship 0cd07e7c-3f31-4119-bd61-5da580128012
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Milestones.PlannedCompletionDate
+	toColumn: LocalDateTable_8abed8d1-cb73-43f9-8740-2329e8d353fd.Date
+
+relationship af0f940d-7045-4b71-ba71-3754d8954c62
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Milestones.ActualCompletionDate
+	toColumn: LocalDateTable_35791ddc-9ad9-4c72-a725-0f71a03e4ae5.Date
+
+relationship AutoDetected_9905a2f2-9e5b-49e1-bca0-f79463ea1f2e
+	fromColumn: Expanded_Tasks_with_Natural_Task_Names.ProjectID
+	toColumn: Projects.ProjectID
+
+relationship AutoDetected_7d3828b9-0f94-4feb-b8ac-05695e05b9fa
+	fromColumn: Milestones.ProjectID
+	toColumn: Projects.ProjectID
+
+relationship AutoDetected_9b3bb830-f114-45b1-a947-b5f74c5a03f3
+	fromColumn: Employees_with_Normalized_Hourly_Rates.Country
+	toColumn: Banderas.Country
+
+relationship AutoDetected_351593c6-be69-40fa-96b4-44f2c1151fe1
+	fromColumn: Employees.Country
+	toColumn: Banderas.Country
+
+relationship AutoDetected_2c5eb9fe-554c-40e0-823f-88b1a2f4eb89
+	fromColumn: Employees_with_Normalized_Hourly_Rates.DepartmentID
+	toColumn: Departments.Department_ID
+
+relationship AutoDetected_9e417a3f-1e0b-4c2f-9e5f-29090dc6d5a9
+	fromColumn: Employees.DepartmentID
+	toColumn: Departments.Department_ID
+
+relationship AutoDetected_1f2c4ee6-2079-4581-a9aa-dd8ee61919ab
+	fromColumn: Projects.DepartmentID
+	toColumn: Departments.Department_ID
+
+relationship b0bebaa8-374a-c89b-7809-7dc6689ae58b
+	crossFilteringBehavior: bothDirections
+	fromColumn: Projects.Project_Country
+	toColumn: Banderas.Country
+

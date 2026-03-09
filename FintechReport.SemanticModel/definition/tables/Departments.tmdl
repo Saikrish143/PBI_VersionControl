@@ -1,0 +1,49 @@
+table Departments
+	lineageTag: b5d7afb1-182c-442a-82c4-2a9f03e1120b
+
+	column Department_ID
+		dataType: string
+		lineageTag: 68189e90-b21c-468b-ae39-3aa5295e2719
+		summarizeBy: none
+		sourceColumn: Department_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_Name
+		dataType: string
+		lineageTag: f0de1b04-02cb-41f4-902d-b90b1d1db38a
+		summarizeBy: none
+		sourceColumn: Department_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Head_Of_Department
+		dataType: string
+		lineageTag: d4965071-7b8e-41c4-ab33-4564dcd46951
+		summarizeBy: none
+		sourceColumn: Head_Of_Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Departments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Dataset_Fintech_Project_Managment_Dataset\Fintech_Projects_Challenge32_Dataset.xlsx"), null, true),
+				    Departments_Sheet = Source{[Item="Departments",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Departments_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Department_ID", type text}, {"Department_Name", type text}, {"Head_Of_Department", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
