@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "200e941bbebaa6057ea4",
+  "position": {
+    "x": 299.63636363636363,
+    "y": 16,
+    "z": 2,
+    "height": 149.81818181818181,
+    "width": 245.81818181818181,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Employees"
+                        }
+                      },
+                      "Property": "EmployeeID"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Count(Employees.EmployeeID)",
+              "nativeQueryRef": "Total Employee",
+              "displayName": "Total Employee"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
